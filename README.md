@@ -1,3 +1,4 @@
+
 # OvaCare – Phase 1
 
 OvaCare is a Streamlit women's health tracking application with a LangGraph multi-agent assistant.
@@ -15,16 +16,35 @@ OvaCare is a Streamlit women's health tracking application with a LangGraph mult
 
 ## Setup (Windows PowerShell)
 
+### 1. Create a virtual environment
+
 ```powershell
 python -m venv venv
-.\venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-Copy-Item .env.example .env
 ```
 
-Open `.env` and add your own Groq API key. Do not upload or share `.env`.
+### 2. Activate the environment
 
-Run the application from this project folder:
+```powershell
+.\venv\Scripts\Activate.ps1
+```
+
+### 3. Install dependencies
+
+```powershell
+python -m pip install -r requirements.txt
+```
+
+### 4. Configure environment variables
+
+Create a `.env` file in the project folder and add your own Groq API key:
+
+```env
+GROQ_API_KEY=your_groq_api_key_here
+```
+
+Do not upload or share your actual `.env` file or API key.
+
+### 5. Run the application
 
 ```powershell
 python -m streamlit run app.py
@@ -38,6 +58,6 @@ The application creates `ovacare.db` and `ovacare_memory.db` automatically besid
 
 The supervisor selects relevant specialists. Specialist nodes read the saved records from `ovacare.db`. The LangGraph SQLite checkpointer stores conversation state in `ovacare_memory.db` using the conversation's `thread_id`.
 
-## Important note
+## Important Note
 
 The assistant provides general wellness information. It does not diagnose conditions, predict a medical outcome, or replace a qualified healthcare professional.
